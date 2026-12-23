@@ -16,7 +16,8 @@ _DEC = re.compile(r"^[0-9]+$")
 _HEX = re.compile(r"^0[xX][0-9A-Fa-f]+$")
 _OCT = re.compile(r"^0[0-7]+$")
 _LABEL = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
-_NUMERIC_HOST = re.compile(r"^[0-9A-Fa-fxX.]+$")
+# Browsers read a host as IPv4 when its last label is a number.
+_NUMERIC_HOST = re.compile(r"^(?:.*\.)?(?:[0-9]+|0[xX][0-9A-Fa-f]*)\.?$")
 
 _IPV4_BLOCKED = tuple(
     ipaddress.ip_network(cidr)

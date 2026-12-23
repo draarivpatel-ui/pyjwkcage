@@ -90,6 +90,11 @@ REGISTERED_CRIT_NAMES = frozenset(
     {"alg", "enc", "zip", "jku", "jwk", "kid", "x5u", "x5c", "x5t", "x5t#S256", "typ", "cty", "crit"}
 )
 
+# A thumbprint, bare or as an RFC 9278 URI.
+_BASE64URL_KID_RE = re.compile(
+    r"^(?:urn:ietf:params:oauth:jwk-thumbprint:sha-(?:256|384|512):)?"
+    r"(?:[A-Za-z0-9_-]{27}|[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]{64}|[A-Za-z0-9_-]{86})\Z"
+)
 _KID_RE = re.compile(r"^[A-Za-z0-9_.:@=-]+$")
 _X5C_RE = re.compile(r"^[A-Za-z0-9+/]+={0,2}$")
 
@@ -149,7 +154,8 @@ def _validate_kid(value: Any, field: str = "kid") -> Optional[Finding]:
         return _finding(KID_INVALID, "kid is too long", field)
     if ".." in value:
         return _finding(KID_INVALID, "kid must not contain path traversal", field)
-    if "--" in value or "/*" in value or "*/" in value:
+    # A random base64url kid, such as an RFC 7638 thumbprint, holds "--" by chance.
+    if ("--" in value and not _BASE64URL_KID_RE.match(value)) or "/*" in value or "*/" in value:
         return _finding(KID_INVALID, "kid must not contain SQL comment markers", field)
     if not _KID_RE.match(value):
         return _finding(

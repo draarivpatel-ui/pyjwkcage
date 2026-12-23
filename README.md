@@ -13,7 +13,7 @@ The library is standard library only. It performs no network access and no crypt
 - EdDSA keys outside Ed25519 and Ed448.
 - Private or symmetric material (`d`, `p`, `q`, `dp`, `dq`, `qi`, `k` and `oth`) in public key sets.
 - Duplicate key identifiers, case-colliding key identifiers and duplicated public keys in one key set.
-- `kid` path traversal, separators, SQL-injection metacharacters, ASCII control bytes, NUL, CRLF, whitespace and invisible Unicode formatting characters.
+- `kid` path traversal, separators, SQL-injection metacharacters, ASCII control bytes, NUL, CRLF, whitespace and invisible Unicode formatting characters. A `kid` with the shape of a base64url thumbprint (27, 43, 64 or 86 characters, bare or as an RFC 9278 URI) may contain `--`, which a random value can hold by chance.
 - Inline `jwk` or `x5c` key material in token headers.
 - Token-controlled `jku` and `x5u` remote key references by default. If explicitly enabled for a constrained deployment, only canonical HTTPS URLs on public hosts pass the offline audit.
 - Weak, unknown or mismatched `use`, `key_ops`, `alg`, `enc`, `crit` and compression header parameters.

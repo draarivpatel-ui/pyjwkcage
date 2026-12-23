@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
+- A thumbprint shaped `kid` that holds `--` by chance is accepted, so it no longer fails its whole key set.
+- `jku` and `x5u` hosts are read as IPv4 when the last label is a number. Names such as `abc.de` pass; names that end in a number are refused.
 - `audit_jwks` and `select_verification_key` no longer refuse a key set because it also publishes an encryption key (`use: enc`). Encryption keys are still never selected for verification.
 - Add `scripts/check_cli.py`, a standard-library-only CLI smoke test that CI now runs instead of inline shell logic.
 

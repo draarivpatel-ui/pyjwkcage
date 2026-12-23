@@ -22,7 +22,7 @@ from .core import (
 from .errors import ERROR_CODES, JwkCageError
 from .model import AuditReport, Finding
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "AuditReport",
