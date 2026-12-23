@@ -452,7 +452,7 @@ def audit_jwks(jwks: Any, *, public: bool = True, max_keys: int = 100) -> AuditR
         if not isinstance(item, dict):
             findings.append(_finding(JWKS_INVALID, "every JWKS key must be an object", "keys", index))
             continue
-        key_report_findings = _audit_jwk_object(item, public=public, expected_use="sig")
+        key_report_findings = _audit_jwk_object(item, public=public, expected_use=None)
         for item_finding in key_report_findings:
             findings.append(
                 _finding(item_finding.code, item_finding.message, item_finding.field, index)

@@ -68,7 +68,7 @@ Audits one key and returns an `AuditReport`. The report contains stable machine 
 
 ### `audit_jwks(jwks, public=True, max_keys=100)`
 
-Audits a complete key set, including per-key policy, duplicate key identifiers, case-colliding identifiers and duplicate public keys.
+Audits a complete key set, including per-key policy, duplicate key identifiers, case-colliding identifiers and duplicate public keys. A set may hold both signature and encryption keys; `select_verification_key` only ever picks a signature key.
 
 ### `audit_jwt_header(header, allow_remote_key_urls=False)`
 

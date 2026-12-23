@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `audit_jwks` and `select_verification_key` no longer refuse a key set because it also publishes an encryption key (`use: enc`). Encryption keys are still never selected for verification.
 - Add `scripts/check_cli.py`, a standard-library-only CLI smoke test that CI now runs instead of inline shell logic.
 
 ## 1.0.0

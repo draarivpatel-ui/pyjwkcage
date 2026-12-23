@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from pyjwkcage import (
     JwkCageError,
     audit_jwk,
+    audit_jwks,
     compute_jwk_thumbprint,
     parse_jwk,
     select_verification_key,
@@ -14,7 +15,7 @@ from pyjwkcage import (
 )
 from pyjwkcage.netguard import ipv6_embedded_ipv4
 
-from helpers import rsa_key
+from helpers import ec_key, rsa_key
 
 
 class DictMapping(Mapping):
@@ -134,6 +135,36 @@ class TestParserRobustnessRegression(unittest.TestCase):
             ipv6_embedded_ipv4(ipaddress.IPv6Address("64:ff9b::7f00:1")),
             ipaddress.IPv4Address("127.0.0.1"),
         )
+
+
+class MixedUseKeySetTests(unittest.TestCase):
+    def mixed_jwks(self):
+        signing = rsa_key("sig-1")
+        encryption = ec_key("P-256", "enc-1")
+        encryption["use"] = "enc"
+        encryption["alg"] = "ECDH-ES"
+        return {"keys": [signing, encryption]}
+
+    def test_key_set_with_an_encryption_key_is_clean(self):
+        report = audit_jwks(self.mixed_jwks())
+        self.assertTrue(report.ok, report.error_codes)
+
+    def test_signing_key_is_selected_next_to_an_encryption_key(self):
+        jwks = self.mixed_jwks()
+        key = select_verification_key(jwks, {"alg": "RS256", "kid": "sig-1"}, allowed_algs=["RS256"])
+        self.assertEqual(key["kid"], "sig-1")
+
+    def test_encryption_key_is_never_selected_for_verification(self):
+        jwks = self.mixed_jwks()
+        jwks["keys"][1]["alg"] = "ES256"
+        with self.assertRaises(JwkCageError) as raised:
+            select_verification_key(jwks, {"alg": "ES256", "kid": "enc-1"}, allowed_algs=["ES256"])
+        self.assertEqual(raised.exception.code, "KEY_NOT_FOUND")
+
+    def test_key_ops_still_conflict_with_use_in_a_key_set(self):
+        jwks = self.mixed_jwks()
+        jwks["keys"][1]["key_ops"] = ["verify"]
+        self.assertIn("KEY_OPS_MISMATCH", audit_jwks(jwks).error_codes)
 
 
 if __name__ == "__main__":
