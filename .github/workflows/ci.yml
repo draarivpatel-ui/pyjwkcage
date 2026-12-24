@@ -36,6 +36,7 @@ jobs:
           PYTHONPATH=src python3 examples/audit_jwks_example.py
           PYTHONPATH=src python3 examples/select_key_example.py
           PYTHONPATH=src python3 examples/thumbprint_example.py
+          PYTHONPATH=src python3 examples/verifier_integration.py
 
       - name: Run CLI smoke tests
         run: python3 scripts/check_cli.py
