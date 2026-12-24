@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 - 2026-12-24
+
+- Corrected the README installation instructions for the published package.
+- Made the RSA modulus in the README quick-start example valid.
+
 ## 1.1.0
 
 - A thumbprint shaped `kid` that holds `--` by chance is accepted, so it no longer fails its whole key set.

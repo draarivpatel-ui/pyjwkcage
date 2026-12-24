@@ -36,7 +36,7 @@ class TestCliAndExamples(unittest.TestCase):
     def test_version(self):
         result = run_command(["-m", "pyjwkcage", "--version"])
         self.assertEqual(result.returncode, 0, result.stderr.decode())
-        self.assertIn(b"pyjwkcage 1.1.0", result.stdout)
+        self.assertIn(b"pyjwkcage 1.1.1", result.stdout)
 
     def test_audit_jwks_valid_json_output(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -134,7 +134,7 @@ class TestRepositoryHygiene(unittest.TestCase):
     def test_pyproject_zero_runtime_dependencies(self):
         data = (REPO / "pyproject.toml").read_text(encoding="utf-8")
         self.assertIn('name = "pyjwkcage"', data)
-        self.assertIn('version = "1.1.0"', data)
+        self.assertIn('version = "1.1.1"', data)
         self.assertIn('requires-python = ">=3.9"', data)
         self.assertIn("dependencies = []", data)
         self.assertIn('pyjwkcage = "pyjwkcage.cli:main"', data)

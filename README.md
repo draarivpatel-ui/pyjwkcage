@@ -21,13 +21,11 @@ The library is standard library only. It performs no network access and no crypt
 
 ## Install
 
-`pyjwkcage` is not on PyPI yet. Install it from GitHub:
-
 ```bash
-python3 -m pip install git+https://github.com/draarivpatel-ui/pyjwkcage.git
+python3 -m pip install pyjwkcage
 ```
 
-For local development, run everything from a checkout with `PYTHONPATH=src`.
+For a source checkout, use `python3 -m pip install .`.
 
 ## Quick start
 
@@ -41,7 +39,7 @@ jwks = {
             "kid": "signing-2026-01",
             "use": "sig",
             "alg": "RS256",
-            "n": "unsigned-modulus-base64url",
+            "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
             "e": "AQAB",
         }
     ]
