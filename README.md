@@ -56,6 +56,11 @@ key = select_verification_key(jwks, header, allowed_algs=["RS256"])
 
 `select_verification_key` never infers an algorithm family from the key alone in a way that can be confused across families. The token algorithm must be allowed by the caller, the key type must belong to that algorithm family, EC keys must be on the exact curve for the algorithm, and an in-key `alg` must match the header exactly.
 
+The [verifier integration example](examples/verifier_integration.py) shows
+how to audit the key set and header before selecting a candidate key. A
+separate verifier must validate the signature and claims against the
+application's issuer and audience policy before trusting the token.
+
 ## API
 
 ### `parse_jwk(data, allow_private=False)`
