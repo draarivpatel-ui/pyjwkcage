@@ -38,6 +38,15 @@ class TestCliAndExamples(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr.decode())
         self.assertIn(b"pyjwkcage 1.1.2", result.stdout)
 
+    def test_invalid_max_keys_is_a_usage_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_json(directory, "jwks.json", {"keys": [rsa_key()]})
+            for limit in ("0", "1001"):
+                with self.subTest(limit=limit):
+                    result = run_command(["-m", "pyjwkcage", "audit-jwks", path, "--max-keys", limit])
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn(b"--max-keys", result.stderr)
+
     def test_audit_jwks_valid_json_output(self):
         with tempfile.TemporaryDirectory() as directory:
             path = self.write_json(directory, "jwks.json", {"keys": [rsa_key()]})

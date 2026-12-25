@@ -92,6 +92,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             _print_report(report, args.as_json)
             return 0 if report.ok else 1
         if args.command == "audit-jwks":
+            if not 1 <= args.max_keys <= 1000:
+                parser.error("--max-keys must be an integer from 1 to 1000")
             report = audit_jwks(_read_json_file(args.file), public=not args.allow_private, max_keys=args.max_keys)
             _print_report(report, args.as_json)
             return 0 if report.ok else 1
