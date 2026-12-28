@@ -4,21 +4,6 @@
 
 The library is standard library only. It performs no network access and no cryptographic signing or verification. It decides whether key material is structurally valid, internally consistent and safe to hand to a real cryptographic verifier.
 
-## What it blocks
-
-- `alg: none` in every casing and whitespace variant.
-- HMAC versus asymmetric key confusion, including `HS256` tokens pointed at RSA, EC or OKP keys.
-- RSA moduli below 2048 bits, oversized moduli, malformed modulus or exponent encodings, even exponents and public exponents below 65537.
-- Unknown or unapproved EC curves, wrong coordinate sizes, out-of-range coordinates and points that are not on P-256, P-384 or P-521.
-- EdDSA keys outside Ed25519 and Ed448, and Ed25519 or Ed448 public keys of small order or with a non-canonical encoding. Anyone can forge signatures under a small-order key.
-- Private or symmetric material (`d`, `p`, `q`, `dp`, `dq`, `qi`, `k`, `oth` and `priv`) in public key sets.
-- Duplicate key identifiers, case-colliding key identifiers and duplicated public keys in one key set.
-- `kid` path traversal, separators, SQL-injection metacharacters, ASCII control bytes, NUL, CRLF, whitespace and invisible Unicode formatting characters. A `kid` with the shape of a base64url thumbprint (27, 43, 64 or 86 characters, bare or as an RFC 9278 URI) may contain `--`, which a random value can hold by chance.
-- Inline `jwk` or `x5c` key material in token headers.
-- Token-controlled `jku` and `x5u` remote key references by default. If explicitly enabled for a constrained deployment, only HTTPS URLs on public hosts and port 443, without credentials or a fragment, pass the offline audit.
-- Weak, unknown or mismatched `use`, `key_ops`, `alg`, `enc`, `crit` and compression header parameters.
-- Duplicate JSON member names, noncanonical base64url, oversized documents, deep nesting, non-finite numbers, unpaired surrogates and parser differentials.
-
 ## Install
 
 ```bash
@@ -60,6 +45,21 @@ The [verifier integration example](examples/verifier_integration.py) shows
 how to audit the key set and header before selecting a candidate key. A
 separate verifier must validate the signature and claims against the
 application's issuer and audience policy before trusting the token.
+
+## What it blocks
+
+- `alg: none` in every casing and whitespace variant.
+- HMAC versus asymmetric key confusion, including `HS256` tokens pointed at RSA, EC or OKP keys.
+- RSA moduli below 2048 bits, oversized moduli, malformed modulus or exponent encodings, even exponents and public exponents below 65537.
+- Unknown or unapproved EC curves, wrong coordinate sizes, out-of-range coordinates and points that are not on P-256, P-384 or P-521.
+- EdDSA keys outside Ed25519 and Ed448, and Ed25519 or Ed448 public keys of small order or with a non-canonical encoding. Anyone can forge signatures under a small-order key.
+- Private or symmetric material (`d`, `p`, `q`, `dp`, `dq`, `qi`, `k`, `oth` and `priv`) in public key sets.
+- Duplicate key identifiers, case-colliding key identifiers and duplicated public keys in one key set.
+- `kid` path traversal, separators, SQL-injection metacharacters, ASCII control bytes, NUL, CRLF, whitespace and invisible Unicode formatting characters. A `kid` with the shape of a base64url thumbprint (27, 43, 64 or 86 characters, bare or as an RFC 9278 URI) may contain `--`, which a random value can hold by chance.
+- Inline `jwk` or `x5c` key material in token headers.
+- Token-controlled `jku` and `x5u` remote key references by default. If explicitly enabled for a constrained deployment, only HTTPS URLs on public hosts and port 443, without credentials or a fragment, pass the offline audit.
+- Weak, unknown or mismatched `use`, `key_ops`, `alg`, `enc`, `crit` and compression header parameters.
+- Duplicate JSON member names, noncanonical base64url, oversized documents, deep nesting, non-finite numbers, unpaired surrogates and parser differentials.
 
 ## API
 
