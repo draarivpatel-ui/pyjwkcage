@@ -36,7 +36,7 @@ class TestCliAndExamples(unittest.TestCase):
     def test_version(self):
         result = run_command(["-m", "pyjwkcage", "--version"])
         self.assertEqual(result.returncode, 0, result.stderr.decode())
-        self.assertIn(b"pyjwkcage 1.1.2", result.stdout)
+        self.assertIn(b"pyjwkcage 1.1.3", result.stdout)
 
     def test_invalid_max_keys_is_a_usage_error(self):
         with tempfile.TemporaryDirectory() as directory:
