@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 - 2026-12-29
+
+- `pyjwkcage audit-jwks --max-keys` with a number outside 1 to 1000 is refused as a usage error with exit code 2. Before, it looked like a refused key set, with exit code 1.
+- The README shows how to hand the selected key to a JWT verifier, and CI runs that example. Contributed by @KaranDev316.
+- The package names its license as SPDX and includes the MIT license file. Contributed by @KaranDev316.
+
 ## 1.1.2 - 2026-12-24
 
 - Security: Ed25519 and Ed448 public keys of small order, or with a non-canonical encoding, are refused. Anyone can forge a signature that verifies under a small-order key.
