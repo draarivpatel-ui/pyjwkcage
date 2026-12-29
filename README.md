@@ -63,23 +63,23 @@ application's issuer and audience policy before trusting the token.
 
 ## API
 
-### `parse_jwk(data, allow_private=False)`
+### `parse_jwk(data, *, allow_private=False)`
 
 Strictly parses a JSON object or mapping into a fresh dictionary. By default private or symmetric secret material is rejected. Pass `allow_private=True` only when the input is a trusted local key store rather than a public JWKS.
 
-### `audit_jwk(jwk, public=True, expected_use="sig")`
+### `audit_jwk(jwk, *, public=True, expected_use="sig")`
 
 Audits one key and returns an `AuditReport`. The report contains stable machine readable findings and never echoes secret key bytes.
 
-### `audit_jwks(jwks, public=True, max_keys=100)`
+### `audit_jwks(jwks, *, public=True, max_keys=100)`
 
 Audits a complete key set, including per-key policy, duplicate key identifiers, case-colliding identifiers and duplicate public keys. A set may hold both signature and encryption keys; `select_verification_key` only ever picks a signature key. Encryption keys go through the same type and curve checks, so a set with an X25519 key is reported.
 
-### `audit_jwt_header(header, allow_remote_key_urls=False)`
+### `audit_jwt_header(header, *, allow_remote_key_urls=False)`
 
 Audits a JWS or JWE protected header. Inline key material is always rejected. Token-controlled remote key references are rejected unless explicitly enabled, and even then they must be HTTPS URLs on public hosts and port 443. The URL is not rewritten: upper case hosts, a trailing dot and `/../` in the path pass, so compare against an allowlist after your own normalization. The library still never fetches them.
 
-### `select_verification_key(jwks, header, allowed_algs, require_kid=True)`
+### `select_verification_key(jwks, header, *, allowed_algs=None, require_kid=True)`
 
 Selects exactly one verification key after strict header and key-set validation. HMAC keys must be long enough for the exact HS algorithm. RSA keys must satisfy the modulus and exponent policy. ECDSA keys must use the exact curve for the algorithm. EdDSA keys must use an approved OKP curve.
 
