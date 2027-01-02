@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.4 - 2027-01-02
+
+- The README shows which options must be passed by name, such as `allowed_algs=` of `select_verification_key`.
+- The link to the verifier example works on the PyPI page.
+
 ## 1.1.3 - 2026-12-29
 
 - `pyjwkcage audit-jwks --max-keys` with a number outside 1 to 1000 is refused as a usage error with exit code 2. Before, it looked like a refused key set, with exit code 1.
